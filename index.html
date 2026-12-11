@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>СТЕЙК &amp; БУРГЕР МИРАТОРГ — полный разбор · 10.12.2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#241D18; --ink-deep:#1C1713;
+  --paper:#F3EEE6; --card:#FBF8F2;
+  --terra:#A64B3E; --terra-deep:#7E3628; --terra-light:#F6D9CE; --coral:#D96A5F;
+  --sage:#6E8F7E; --sage-dim:#4E6B5D;
+  --bronze:#A87F58; --ash:#8A7B6E;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:'Inter',sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+
+#progress{position:fixed;top:0;left:0;height:2px;background:var(--terra);width:0%;z-index:100;transition:width .2s}
+#gnav{position:fixed;right:18px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:9px;z-index:100}
+#gnav a{width:7px;height:7px;border-radius:50%;background:rgba(36,29,24,.22);transition:all .25s}
+#gnav a.on{background:var(--terra);transform:scale(1.45)}
+@media(max-width:1100px){#gnav{display:none}}
+
+.slide{min-height:100vh;position:relative;display:flex;flex-direction:column;justify-content:center;
+  padding:72px clamp(24px,6vw,88px);
+  --paper-i:#241D18; --line:rgba(36,29,24,.13); --glass:rgba(36,29,24,.045);
+  background:var(--paper);color:var(--ink)}
+.slide.hero,.slide.dark-divider,.slide.closing{
+  --paper-i:#F3EEE6; --line:rgba(243,238,230,.17); --glass:rgba(243,238,230,.06);
+  background:var(--ink-deep);color:var(--paper)}
+
+.wrap{max-width:1180px;margin:0 auto;width:100%}
+.kicker{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--terra);font-weight:600;margin-bottom:18px}
+.dark .kicker,.hero .kicker,.closing .kicker,.dark-divider .kicker{color:var(--coral)}
+h1{font-family:'Spectral',serif;font-weight:800;font-size:clamp(44px,6.4vw,86px);line-height:1.03;letter-spacing:-.015em;text-transform:uppercase}
+h2{font-family:'Spectral',serif;font-weight:700;font-size:clamp(30px,3.6vw,46px);line-height:1.12;letter-spacing:-.015em;margin-bottom:14px}
+h3{font-family:'Spectral',serif;font-weight:600;font-size:20px;line-height:1.25}
+.lead{font-size:clamp(16px,1.5vw,19px);max-width:62ch;color:rgba(36,29,24,.78)}
+.dark .lead,.hero .lead,.closing .lead,.dark-divider .lead{color:rgba(243,238,230,.78)}
+.slide-no{position:absolute;top:30px;right:clamp(24px,6vw,88px);font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ash);letter-spacing:.12em}
+.hero .slide-no,.dark-divider .slide-no,.closing .slide-no{color:rgba(243,238,230,.4)}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px 28px;box-shadow:0 10px 30px rgba(36,29,24,.05)}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:860px){.g3,.g4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.g2,.g3,.g4{grid-template-columns:1fr}}
+
+.mono{font-family:'JetBrains Mono',monospace}
+.num{font-family:'JetBrains Mono',monospace;font-weight:600;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:600;letter-spacing:.1em;padding:3px 10px;border-radius:99px;border:1px solid var(--line)}
+.tag.terra{background:var(--terra-light);color:var(--terra-deep);border-color:transparent}
+.tag.sage{background:rgba(110,143,126,.15);color:var(--sage-dim);border-color:transparent}
+.tag.bronze{background:rgba(168,127,88,.16);color:#7A5A3A;border-color:transparent}
+.tag.ghost{color:var(--ash)}
+
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ash);text-align:left;padding:10px 12px;border-bottom:2px solid var(--line)}
+td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:none}
+td.n{font-family:'JetBrains Mono',monospace;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+.stamp{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600;white-space:nowrap}
+.s-ok{color:var(--sage-dim)} .s-mid{color:var(--bronze)} .s-hyp{color:var(--terra-deep)}
+
+.inset{background:linear-gradient(135deg,var(--terra) 0%,var(--terra-deep) 100%);border-radius:26px;padding:clamp(28px,4vw,52px);color:#FBF8F2;box-shadow:0 24px 60px rgba(126,54,40,.35)}
+.inset h3{font-size:clamp(22px,2.4vw,30px)}
+
+.tl{position:relative;padding-left:34px}
+.tl::before{content:'';position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--terra),var(--sage))}
+.tl-item{position:relative;padding:0 0 22px}
+.tl-item:last-child{padding-bottom:0}
+.tl-item::before{content:'';position:absolute;left:-31px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--paper);border:3px solid var(--terra)}
+.tl-item.dim::before{border-color:var(--sage)}
+.tl-year{font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:600;color:var(--terra-deep);letter-spacing:.06em}
+.tl-item.dim .tl-year{color:var(--sage-dim)}
+
+.big{font-family:'Spectral',serif;font-weight:800;font-size:clamp(52px,6vw,84px);line-height:1;letter-spacing:-.02em}
+.cta{display:inline-flex;align-items:center;gap:10px;background:var(--terra);color:#FBF8F2;font-weight:600;font-size:15px;padding:14px 30px;border-radius:99px;text-decoration:none;box-shadow:0 12px 32px rgba(166,75,62,.4)}
+
+.rv{opacity:0;transform:translateY(10px);transition:opacity .6s ease,transform .6s ease}
+.rv.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+@media print{#gnav,#progress{display:none}.rv{opacity:1;transform:none}.slide{min-height:auto;page-break-after:always}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<nav id="gnav"></nav>
+
+<!-- ═══ 01 · HERO ═══ -->
+<section class="slide hero" id="s1">
+  <span class="slide-no">01 / 12</span>
+  <div class="wrap">
+    <div class="kicker">Разведка рынка · 10 декабря 2026 · для Дениса</div>
+    <h1>Стейк &amp; Бургер<br>Мираторг</h1>
+    <p class="lead" style="margin-top:22px">Полный разбор ресторанного дивизиона АПХ «Мираторг»: сайт, структура, франшиза, отзывы, конкурентное поле — и оценка, стоит ли за этим растущий бизнес.</p>
+    <div class="inset rv" style="margin-top:44px;max-width:760px">
+      <div class="mono" style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.75">Вердикт</div>
+      <div style="display:flex;align-items:baseline;gap:20px;flex-wrap:wrap;margin-top:6px">
+        <span class="big" style="font-size:clamp(44px,5vw,72px)">6,5<span style="font-size:.45em;opacity:.7">/10</span></span>
+        <h3 style="max-width:26ch">Зрелый нишевый игрок с уникальным, но недомонетизированным активом</h3>
+      </div>
+    </div>
+    <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:34px">
+      <span class="tag" style="border-color:rgba(243,238,230,.3);color:#F3EEE6">35 точек · янв 2026</span>
+      <span class="tag" style="border-color:rgba(243,238,230,.3);color:#F3EEE6">9–10 лет на рынке</span>
+      <span class="tag" style="border-color:rgba(243,238,230,.3);color:#F3EEE6">холдинг 301,1 млрд ₽ · 2024</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 02 · МЕТОД ═══ -->
+<section class="slide" id="s2">
+  <span class="slide-no">02 / 12</span>
+  <div class="wrap">
+    <div class="kicker">Метод и доверие к данным</div>
+    <h2>Три потока данных, честная маркировка</h2>
+    <p class="lead" style="margin-bottom:28px">Каждое число в деке несёт штамп: сколько независимых сигналов за ним стоит. Гипотеза не выдаётся за факт.</p>
+    <div class="grid g3">
+      <div class="card rv"><h3 style="color:var(--terra-deep)"><span class="stamp s-ok">✅</span> верифицировано</h3>
+        <p style="font-size:14px;margin-top:8px;color:rgba(36,29,24,.75)">≥3 независимых источника: официальный сайт, пресс-релизы, Коммерсантъ, Википедия со ссылками на СМИ</p></div>
+      <div class="card rv"><h3 style="color:#7A5A3A"><span class="stamp s-mid">🟡</span> подтверждено</h3>
+        <p style="font-size:14px;margin-top:8px;color:rgba(36,29,24,.75)">2 источника — как два среза сети (42 точки 05.2024 → 35 точек 01.2026). Направление верно, детали могут плавать</p></div>
+      <div class="card rv"><h3 style="color:var(--terra-deep)"><span class="stamp s-hyp">⚠️</span> один источник</h3>
+        <p style="font-size:14px;margin-top:8px;color:rgba(36,29,24,.75)">Экономика франшизы от агрегатора franshiza-mall — единственный голос, использовать как ориентир, не факт</p></div>
+    </div>
+    <div class="card rv" style="margin-top:18px;border-left:3px solid var(--bronze)">
+      <p style="font-size:14px"><strong>Чего не удалось достать:</strong> площадки отзывов (otzovik, irecommend, профили Яндекс.Карт) закрыты капчей от бота. Рейтинги точек сняты из поисковой выдачи Яндекса — цифры верны, но корпус текстов отзывов (топ жалоб/похвал) не собран. Это ограничение метода, а не отсутствие данных.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 03 · САЙТ ═══ -->
+<section class="slide" id="s3">
+  <span class="slide-no">03 / 12</span>
+  <div class="wrap">
+    <div class="kicker">Онлайн-структура</div>
+    <h2>Сайт — витрина, а не e-commerce</h2>
+    <div class="grid g2" style="margin-top:24px;align-items:start">
+      <div>
+        <div class="card rv" style="margin-bottom:16px">
+          <div class="mono" style="font-size:12px;color:var(--terra-deep);word-break:break-all">miratorg.ru/burger-n-fries/</div>
+          <p style="font-size:14.5px;margin-top:8px"><strong>Легаси-URL.</strong> Домен до сих пор несёт старое имя «Бургер &amp; Фрайс» при ребрендинге 2021 года — SEO-наследие не вычищено. Мелкий маркер: сеть для холдинга не приоритет №1.</p>
+        </div>
+        <div class="card rv">
+          <div class="mono" style="font-size:12px;color:var(--terra-deep);word-break:break-all">miratorg.ru/burger-n-fries/franchise/</div>
+          <p style="font-size:14.5px;margin-top:8px"><strong>Страница франшизы:</strong> «более 2 млн довольных гостей», «с 2016 года», 10-шаговая поддержка партнёра, три формата точек.</p>
+        </div>
+      </div>
+      <div class="card rv" style="border-left:3px solid var(--terra)">
+        <h3>Чего на сайте нет</h3>
+        <ul style="list-style:none;margin-top:14px;font-size:15px">
+          <li style="padding:9px 0;border-bottom:1px solid var(--line)">— Онлайн-заказа</li>
+          <li style="padding:9px 0;border-bottom:1px solid var(--line)">— Доставки</li>
+          <li style="padding:9px 0;border-bottom:1px solid var(--line)">— Публичных цен</li>
+          <li style="padding:9px 0">— Отзывов и рейтингов</li>
+        </ul>
+        <p style="font-size:14px;margin-top:14px;color:rgba(36,29,24,.72)">Это не дыра, а след решения: в 2020 сеть <strong>сознательно отказалась от доставки</strong> через агрегаторы — «бургер не доезжает в надлежащем виде». Сайт отражает философию: приходи в зал.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 04 · ХРОНОЛОГИЯ ═══ -->
+<section class="slide" id="s4">
+  <span class="slide-no">04 / 12</span>
+  <div class="wrap">
+    <div class="kicker">Линия времени</div>
+    <h2>Девять лет: рост, ребрендинг, сжатие</h2>
+    <div class="grid" style="grid-template-columns:1.5fr 1fr;gap:36px;margin-top:26px;align-items:start">
+      <div class="tl">
+        <div class="tl-item rv"><div class="tl-year">2016–2017</div><p style="font-size:14.5px">Запуск «Бургер &amp; Фрайс» — формат, совмещённый с магазинами и мясными лавками «Мираторг»</p></div>
+        <div class="tl-item rv dim"><div class="tl-year">2019</div><p style="font-size:14.5px">Выделение в отдельные заведения</p></div>
+        <div class="tl-item rv"><div class="tl-year">2020</div><p style="font-size:14.5px"><strong>Отказ от доставки</strong> через агрегаторы — качество продукта пожертвовало каналом</p></div>
+        <div class="tl-item rv"><div class="tl-year">2021</div><p style="font-size:14.5px">Ребрендинг в «Стейк &amp; Бургер»; JV <strong>#FARШ</strong> с Аркадием Новиковым (к 2020 — 21 ресторан)</p></div>
+        <div class="tl-item rv"><div class="tl-year">2022</div><p style="font-size:14.5px"><strong>Пик сети: 42 бургерных в 8 регионах</strong> России</p></div>
+        <div class="tl-item rv dim"><div class="tl-year">2023</div><p style="font-size:14.5px">Запуск бюджетного формата «100 Мираторг»</p></div>
+        <div class="tl-item rv dim"><div class="tl-year">2024</div><p style="font-size:14.5px">Запуск франшизы (паушаль от 2 млн ₽)</p></div>
+        <div class="tl-item rv"><div class="tl-year">янв 2026</div><p style="font-size:14.5px"><strong>35 ресторанов</strong> + первый Дальний Восток (Южно-Сахалинск); коллаб BUBBLE × Майор Гром «Гром Комбо»</p></div>
+      </div>
+      <div>
+        <div class="card rv" style="border-left:3px solid var(--terra);margin-bottom:16px">
+          <div class="big" style="color:var(--terra)">−17%</div>
+          <p style="font-size:14px;margin-top:8px;color:rgba(36,29,24,.75)">Сеть сократилась с <span class="num">42</span> до <span class="num">35</span> точек за ~1,5 года <span class="stamp s-mid">🟡</span> — два независимых среза (buybrand 05.2024, пресс-релиз 01.2026). Либо санация убыточных точек, либо франшиза не завелась.</p>
+        </div>
+        <div class="card rv">
+          <h3 style="font-size:16px">География 2026</h3>
+          <p style="font-size:14px;margin-top:6px;color:rgba(36,29,24,.75)">Москва · Подмосковье · Белгород · Брянск · Калининград · Курск · Минск · Южно-Сахалинск. Ядро — регионы присутствия холдинга.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 05 · ПОРТФЕЛЬ ═══ -->
+<section class="slide" id="s5">
+  <span class="slide-no">05 / 12</span>
+  <div class="wrap">
+    <div class="kicker">Структура дивизиона</div>
+    <h2>Портфель HoReCa + подушка холдинга</h2>
+    <div class="grid g4" style="margin-top:26px">
+      <div class="card rv" style="border-top:3px solid var(--terra)">
+        <div class="mono" style="font-size:11px;color:var(--ash)">БРЕНД 1</div>
+        <h3 style="margin:6px 0 8px">Стейк &amp; Бургер</h3>
+        <p style="font-size:13.5px;color:rgba(36,29,24,.75)">Премиальный фастфуд из собственного Black Angus. ~35 точек. Ядро дивизиона.</p>
+      </div>
+      <div class="card rv" style="border-top:3px solid var(--sage)">
+        <div class="mono" style="font-size:11px;color:var(--ash)">БРЕНД 2 · JV</div>
+        <h3 style="margin:6px 0 8px">#FARШ</h3>
+        <p style="font-size:13.5px;color:rgba(36,29,24,.75)">Джойнт-венчур с Аркадием Новиковым. Франшиза с конца 2018: паушаль 6 млн ₽, роялти 6% + 1%. К 2020 — 21 ресторан.</p>
+      </div>
+      <div class="card rv" style="border-top:3px solid var(--bronze)">
+        <div class="mono" style="font-size:11px;color:var(--ash)">БРЕНД 3 · с 2023</div>
+        <h3 style="margin:6px 0 8px">100 Мираторг</h3>
+        <p style="font-size:13.5px;color:rgba(36,29,24,.75)">Бюджетный формат — ставка на массовость при низкой цене.</p>
+      </div>
+      <div class="card rv" style="border-top:3px solid var(--ash)">
+        <div class="mono" style="font-size:11px;color:var(--ash)">ИСХОДНЫЙ СЛОЙ</div>
+        <h3 style="margin:6px 0 8px">Магазины и лавки</h3>
+        <p style="font-size:13.5px;color:rgba(36,29,24,.75)">Фирменная розница и мясные лавки — субстрат, из которого выросла сеть.</p>
+      </div>
+    </div>
+    <div class="inset rv" style="margin-top:22px">
+      <div class="mono" style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.75">Фон холдинга <span class="stamp" style="color:#FBF8F2">✅</span></div>
+      <div class="grid g4" style="margin-top:14px;gap:12px">
+        <div><div class="big" style="font-size:clamp(30px,3vw,44px)">301,1</div><div style="font-size:12.5px;opacity:.85">млрд ₽ выручка 2024</div></div>
+        <div><div class="big" style="font-size:clamp(30px,3vw,44px)">A+</div><div style="font-size:12.5px;opacity:.85">рейтинг ACRA (Ru)</div></div>
+        <div><div class="big" style="font-size:clamp(30px,3vw,44px)">№1</div><div style="font-size:12.5px;opacity:.85">в мире стадо Black Angus</div></div>
+        <div><div class="big" style="font-size:clamp(30px,3vw,44px)">12,6%</div><div style="font-size:12.5px;opacity:.85">рынка свинины РФ · 2022</div></div>
+      </div>
+      <p style="font-size:13.5px;margin-top:16px;opacity:.9">Бургерная — капля в обороте холдинга, но витрина бренда. Сеть не зависит от внешних инвесторов.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 06 · ФРАНШИЗА ═══ -->
+<section class="slide" id="s6">
+  <span class="slide-no">06 / 12</span>
+  <div class="wrap">
+    <div class="kicker">Экономика франшизы</div>
+    <h2>Условия и цифры партнёрской модели</h2>
+    <div class="grid" style="grid-template-columns:1.4fr 1fr;gap:24px;margin-top:24px;align-items:start">
+      <div class="card rv" style="padding:18px 22px">
+        <table>
+          <tr><th>Параметр</th><th>Значение</th><th>Доверие</th></tr>
+          <tr><td>Паушальный взнос</td><td class="n">от 2 млн ₽ · 2,5–3 млн по агрегатору</td><td><span class="stamp s-mid">🟡</span></td></tr>
+          <tr><td>Роялти</td><td class="n">5% + маркетинг 1%</td><td><span class="stamp s-ok">✅</span></td></tr>
+          <tr><td>Инвестиции · food-court</td><td class="n">от 45 м² · ~6 млн ₽</td><td><span class="stamp s-mid">🟡</span></td></tr>
+          <tr><td>Инвестиции · ресторанный дворик</td><td class="n">от 70 м² · ~10 млн ₽</td><td><span class="stamp s-mid">🟡</span></td></tr>
+          <tr><td>Инвестиции · street-retail</td><td class="n">от 90 м² · ~12 млн ₽</td><td><span class="stamp s-mid">🟡</span></td></tr>
+          <tr><td>Средний чек</td><td class="n">~900 ₽</td><td><span class="stamp s-hyp">⚠️</span></td></tr>
+          <tr><td>Оборот точки</td><td class="n">3,5–9,5 млн ₽/мес · ~130 чеков/день</td><td><span class="stamp s-hyp">⚠️</span></td></tr>
+          <tr><td>Чистая прибыль точки</td><td class="n">от 510 тыс. ₽/мес</td><td><span class="stamp s-hyp">⚠️</span></td></tr>
+          <tr><td>Окупаемость</td><td class="n">20–36 мес · доходность от 15%</td><td><span class="stamp s-ok">✅</span></td></tr>
+          <tr><td>География</td><td>РФ · Казахстан · Беларусь, города от 300 тыс.</td><td><span class="stamp s-mid">🟡</span></td></tr>
+        </table>
+      </div>
+      <div>
+        <div class="card rv" style="border-left:3px solid var(--sage);margin-bottom:16px">
+          <h3 style="font-size:16px">Перекрёстная проверка</h3>
+          <p style="font-size:14px;margin-top:8px;color:rgba(36,29,24,.75)">Чек <span class="num">900 ₽</span> × <span class="num">130</span> чеков/день ≈ <span class="num">117 тыс. ₽</span>/день → <span class="num">~3,5 млн ₽</span>/мес. Совпадает с нижней границей оборота агрегатора — числа внутренне непротиворечивы.</p>
+        </div>
+        <div class="card rv" style="border-left:3px solid var(--terra)">
+          <h3 style="font-size:16px">Ловушка агрегатора</h3>
+          <p style="font-size:14px;margin-top:8px;color:rgba(36,29,24,.75)">franshiza-mall пишет «3 млн гостей <strong>ежемесячно</strong>» — против официального «более 2 млн <strong>накопительно</strong>». Завышение в ~50 раз. Классика агрегаторского жанра: экономику партнёра проверять отдельно.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 07 · ОТЗЫВЫ ═══ -->
+<section class="slide" id="s7">
+  <span class="slide-no">07 / 12</span>
+  <div class="wrap">
+    <div class="kicker">Репутация</div>
+    <h2>Устойчиво хорошо — без восторгов и провалов</h2>
+    <div class="grid" style="grid-template-columns:1.4fr 1fr;gap:24px;margin-top:24px;align-items:start">
+      <div class="card rv" style="padding:18px 22px">
+        <table>
+          <tr><th>Точка</th><th>Рейтинг</th><th>Оценок</th></tr>
+          <tr><td>Чехов, трасса М-2 «Крым»</td><td class="n" style="color:var(--sage-dim)">4,7</td><td class="n">1 214</td></tr>
+          <tr><td>Москва, Ломоносовский пр., 29к1</td><td class="n" style="color:var(--sage-dim)">4,6</td><td class="n">594</td></tr>
+          <tr><td>Москва, Б. Полянка</td><td class="n" style="color:var(--sage-dim)">4,5</td><td class="n">580</td></tr>
+          <tr><td>Подольск, М-2 «Крым» 29 км</td><td class="n">—</td><td class="n">720</td></tr>
+          <tr><td>Москва, Б. Семёновская</td><td class="n" style="color:var(--terra-deep)">4,3</td><td class="n">351</td></tr>
+          <tr><td>Москва, Бауманская</td><td class="n" style="color:var(--terra-deep)">4,3</td><td class="n">284</td></tr>
+          <tr><td>Поланы, ст. 5</td><td class="n">—</td><td class="n">138</td></tr>
+        </table>
+        <p style="font-size:12.5px;color:var(--ash);margin-top:12px">Яндекс.Карты, поисковая выдача 10.12.2026 · сумма по 7 точкам ≈ 3,9 тыс. оценок</p>
+      </div>
+      <div>
+        <div class="card rv" style="margin-bottom:16px">
+          <div style="display:flex;align-items:baseline;gap:14px"><span class="big" style="font-size:clamp(36px,4vw,56px);color:var(--sage-dim)">4,3–4,7</span><span class="tag sage">✅ диапазон</span></div>
+          <p style="font-size:14px;margin-top:8px;color:rgba(36,29,24,.75)">Стабильно хороший уровень для фастфуда, при сотнях–тысяче оценок на точку.</p>
+        </div>
+        <div class="card rv">
+          <h3 style="font-size:16px">Что читается в цифрах</h3>
+          <p style="font-size:14px;margin-top:8px;color:rgba(36,29,24,.75)">Лучшие рейтинги — у <strong>трассовых точек</strong> (М-2 «Крым»: 4,7 при 1 214 оценках). Логично для формата: путешественник голосует рублём за надёжное мясо. Городские точки — ровные 4,3–4,5.</p>
+          <p style="font-size:13.5px;margin-top:10px;color:rgba(36,29,24,.7)">Скандалов, волн негатива, проверок Роспотребнадзора по сети — не найдено. Косвенный маркер качества продукции: Росконтроль-2020 ставил пельмени «Мираторг» на 1-е место рейтинга.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 08 · DIVIDER ═══ -->
+<section class="slide dark-divider" id="s8">
+  <span class="slide-no">08 / 12</span>
+  <div class="wrap">
+    <div class="kicker">Часть II · Рынок</div>
+    <h1 style="font-size:clamp(38px,5vw,64px)">Третьего федерального игрока нет</h1>
+    <p class="lead" style="margin-top:20px">Burger King и «Вкусно — и точка» делят массовый рынок. Между ними и премиум-стейкхаусами — пустота. Ирония рынка: обе сети-лидера закупают мясо у самого Мираторга.</p>
+    <div class="grid g3" style="margin-top:40px">
+      <div class="rv" style="border-top:2px solid rgba(243,238,230,.25);padding-top:16px">
+        <div class="big" style="font-size:clamp(34px,4vw,52px);color:var(--coral)">919</div>
+        <p style="font-size:13.5px;opacity:.8;margin-top:4px">ресторанов Burger King · июнь 2026</p>
+      </div>
+      <div class="rv" style="border-top:2px solid rgba(243,238,230,.25);padding-top:16px">
+        <div class="big" style="font-size:clamp(34px,4vw,52px);color:var(--coral)">830+</div>
+        <p style="font-size:13.5px;opacity:.8;margin-top:4px">точек «Вкусно — и точка» · 62 субъекта</p>
+      </div>
+      <div class="rv" style="border-top:2px solid rgba(243,238,230,.25);padding-top:16px">
+        <div class="big" style="font-size:clamp(34px,4vw,52px);color:var(--coral)">~35</div>
+        <p style="font-size:13.5px;opacity:.8;margin-top:4px">точек Стейк &amp; Бургер — ниша, не гонка</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 09 · КОНКУРЕНТЫ ═══ -->
+<section class="slide" id="s9">
+  <span class="slide-no">09 / 12</span>
+  <div class="wrap">
+    <div class="kicker">Конкурентное поле</div>
+    <h2>Структура рынка бургерного фастфуда</h2>
+    <div class="card rv" style="margin-top:24px;padding:18px 22px">
+      <table>
+        <tr><th>Сеть</th><th>Масштаб</th><th>Финансы</th><th>Примечание</th></tr>
+        <tr>
+          <td><strong>Вкусно — и точка</strong></td>
+          <td class="n">№1 · 830+ точек</td>
+          <td class="n">−11,3 млрд (2022) → <span style="color:var(--sage-dim)">+14,2 млрд ₽</span> (2023)</td>
+          <td style="font-size:13.5px">51% у Александра Говора; франшиза в Кыргызстан с 2026</td>
+        </tr>
+        <tr>
+          <td><strong>Burger King</strong></td>
+          <td class="n">№2 · 919 точек · 06.2026</td>
+          <td class="n">выручка 90,26 млрд ₽ <span style="color:var(--sage-dim)">+21,2%</span> · чистая 1,63 млрд (−8,1%) · 2024</td>
+          <td style="font-size:13.5px">редомициляция в Калининградскую СЭЗ, 09.2025</td>
+        </tr>
+        <tr>
+          <td><strong>Black Star Burger</strong></td>
+          <td class="n">пик ~100 (2021) → ≤60</td>
+          <td class="n">—</td>
+          <td style="font-size:13.5px">стагнация; критика Forbes франшизной модели</td>
+        </tr>
+        <tr style="background:rgba(166,75,62,.06)">
+          <td><strong>Стейк &amp; Бургер</strong></td>
+          <td class="n">~35 точек</td>
+          <td class="n">в составе холдинга</td>
+          <td style="font-size:13.5px">нишевый премиум, вертикальная интеграция</td>
+        </tr>
+      </table>
+    </div>
+    <div class="grid g2" style="margin-top:18px">
+      <div class="card rv" style="border-left:3px solid var(--sage)">
+        <h3 style="font-size:16px">Динамика лидеров ✅</h3>
+        <p style="font-size:14px;margin-top:8px;color:rgba(36,29,24,.75)">Оба лидера растут: BK +21% выручки, ВиТ вышла из убытка в прибыль за год. Рынок живой — но растут гиганты, не середина.</p>
+      </div>
+      <div class="card rv" style="border-left:3px solid var(--bronze)">
+        <h3 style="font-size:16px">Урок Black Star ⚠️</h3>
+        <p style="font-size:14px;margin-top:8px;color:rgba(36,29,24,.75)">Франшиза без операционной вертикали сжимается вдвое за три года. Контрпример для Стейк &amp; Бургер: у них-то вертикаль есть — вопрос в желании масштабироваться.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 10 · НИША ═══ -->
+<section class="slide" id="s10">
+  <span class="slide-no">10 / 12</span>
+  <div class="wrap">
+    <div class="kicker">Ключевой структурный факт</div>
+    <h2>Вертикальная интеграция — незанятая ниша</h2>
+    <div class="grid" style="grid-template-columns:1fr 1.2fr;gap:28px;margin-top:26px;align-items:start">
+      <div class="inset rv">
+        <div class="mono" style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.75">Цепочка «от поля до прилавка»</div>
+        <div style="margin-top:18px;display:flex;flex-direction:column;gap:10px;font-size:15px">
+          <div style="display:flex;align-items:center;gap:12px"><span class="mono" style="font-size:11px;opacity:.6">01</span> Собственные фермы Black Angus</div>
+          <div style="padding-left:2px;color:rgba(251,248,242,.5)">↓</div>
+          <div style="display:flex;align-items:center;gap:12px"><span class="mono" style="font-size:11px;opacity:.6">02</span> Свои мясоперерабатывающие комплексы</div>
+          <div style="padding-left:2px;color:rgba(251,248,242,.5)">↓</div>
+          <div style="display:flex;align-items:center;gap:12px"><span class="mono" style="font-size:11px;opacity:.6">03</span> Собственная логистика и розница</div>
+          <div style="padding-left:2px;color:rgba(251,248,242,.5)">↓</div>
+          <div style="display:flex;align-items:center;gap:12px"><span class="mono" style="font-size:11px;opacity:.6">04</span><strong>Свой фастфуд — нулевое звено посредников</strong></div>
+        </div>
+        <p style="font-size:13.5px;margin-top:18px;opacity:.9">Себестоимость и контроль качества, недостижимые ни для одного конкурента сети.</p>
+      </div>
+      <div>
+        <div class="card rv" style="margin-bottom:16px">
+          <h3>Инверсия рынка</h3>
+          <p style="font-size:14.5px;margin-top:8px;color:rgba(36,29,24,.75)">Мираторг — <strong>поставщик мяса</strong> для Burger King и «Вкусно — и точка» — при этом развивает сеть-конкурента их же продуктом. Ни BK, ни ВиТ не контролируют своё сырьё. Ниша «ферма → фастфуд» в РФ не занята больше никем. <span class="stamp s-ok">✅</span></p>
+        </div>
+        <div class="card rv">
+          <h3>Почему это не монетизировано</h3>
+          <p style="font-size:14.5px;margin-top:8px;color:rgba(36,29,24,.75)">Все сигналы говорят: для холдинга сеть — <strong>витрина бренда</strong>, не стратегический фронт. Легаси-URL, −7 точек, отказ от доставки, франшиза как «расти без капзатрат холдинга». Уникальный актив есть — амбиции федеральной гонки нет.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 11 · СИЛЬНОЕ/РИСКИ ═══ -->
+<section class="slide" id="s11">
+  <span class="slide-no">11 / 12</span>
+  <div class="wrap">
+    <div class="kicker">Баланс</div>
+    <h2>Сильные стороны против рисков</h2>
+    <div class="grid g2" style="margin-top:26px">
+      <div class="card rv" style="border-top:3px solid var(--sage)">
+        <h3 style="color:var(--sage-dim);font-size:18px">Сильное</h3>
+        <ul style="list-style:none;margin-top:14px;font-size:14.5px">
+          <li style="padding:10px 0;border-bottom:1px solid var(--line)"><span class="stamp s-ok">✅</span>&nbsp; Единственный в РФ фастфуд с полной вертикальной интеграцией «от поля до прилавка»</li>
+          <li style="padding:10px 0;border-bottom:1px solid var(--line)"><span class="stamp s-ok">✅</span>&nbsp; 9–10 лет живучести, рейтинги 4,3–4,7, ноль скандалов</li>
+          <li style="padding:10px 0;border-bottom:1px solid var(--line)"><span class="stamp s-ok">✅</span>&nbsp; Финансовая подушка холдинга — 301,1 млрд ₽ выручки, сеть не ищет инвесторов</li>
+          <li style="padding:10px 0"><span class="stamp s-ok">✅</span>&nbsp; Маркетинг нового поколения: коллаб с «Майором Громом» — попадание в молодую аудиторию</li>
+        </ul>
+      </div>
+      <div class="card rv" style="border-top:3px solid var(--terra)">
+        <h3 style="color:var(--terra-deep);font-size:18px">Риски и слабости</h3>
+        <ul style="list-style:none;margin-top:14px;font-size:14.5px">
+          <li style="padding:10px 0;border-bottom:1px solid var(--line)"><span class="stamp s-mid">🟡</span>&nbsp; Сеть сжимается: 42 → 35 точек, франшиза масштабирования не дала</li>
+          <li style="padding:10px 0;border-bottom:1px solid var(--line)"><span class="stamp s-mid">🟡</span>&nbsp; Отказ от доставки (2020) — канал, на котором растёт весь рынок, отдан конкурентам</li>
+          <li style="padding:10px 0;border-bottom:1px solid var(--line)"><span class="stamp s-hyp">⚠️</span>&nbsp; Розница холдинга долго была убыточной: −1 млрд (2022), −2,1 млрд (2023) → +44,7 млн ₽ (2024) — экспансия идёт осторожно</li>
+          <li style="padding:10px 0"><span class="stamp s-hyp">⚠️</span>&nbsp; Чек ~900 ₽ — премиум-сегмент, уязвим при давлении на доходы населения; вероятная причина санации точек</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 12 · CLOSING ═══ -->
+<section class="slide closing" id="s12">
+  <span class="slide-no">12 / 12</span>
+  <div class="wrap">
+    <div class="kicker">Вердикт</div>
+    <div style="display:flex;gap:44px;align-items:flex-start;flex-wrap:wrap">
+      <div style="flex:0 0 auto">
+        <div class="big" style="font-size:clamp(80px,10vw,150px);line-height:.95">6,5<span style="font-size:.38em;opacity:.65">/10</span></div>
+        <div class="mono" style="font-size:12px;letter-spacing:.14em;color:rgba(243,238,230,.55);margin-top:12px">ЗРЕЛЫЙ НИШЕВЫЙ ИГРОК</div>
+      </div>
+      <div style="flex:1 1 380px;min-width:320px">
+        <p style="font-size:clamp(15px,1.6vw,18px);line-height:1.65">Это не растущая сеть и не умирающий проект. Стратегия «качество против масштаба» работает на лояльную аудиторию — лучшие рейтинги на трассах, где путешественник голосует за надёжное мясо. Но федеральную гонку с BK и «Вкусно — и точка» сеть сознательно не ведёт.</p>
+        <div class="card" style="background:rgba(243,238,230,.06);border-color:rgba(243,238,230,.16);box-shadow:none;margin-top:22px">
+          <h3 style="font-size:16px;color:var(--paper)">Тест следующего витка</h3>
+          <p style="font-size:14px;margin-top:8px;color:rgba(243,238,230,.8)">Логика линии времени: 2017–2022 рост и эксперименты → 2022–2024 пик → 2024–2026 санация + франшиза без капзатрат холдинга.<br><br><strong>К концу 2026:</strong> сеть вернулась к <span class="num">40+</span> — франшиза завелась · осталась на <span class="num">~35</span> — это потолок модели.</p>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:44px;display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+      <span class="cta">Полный разбор · 10.12.2026</span>
+      <span class="mono" style="font-size:11.5px;color:rgba(243,238,230,.45)">12 слайдов · источники: miratorg.ru · Коммерсантъ · Википедия · buybrand · franshiza-mall · выдача Яндекс.Карт</span>
+    </div>
+  </div>
+</section>
+
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+const gnav=document.getElementById('gnav');
+slides.forEach((s,i)=>{const a=document.createElement('a');a.href='#'+s.id;gnav.appendChild(a)});
+const dots=[...gnav.children];
+const prog=document.getElementById('progress');
+function onScroll(){
+  const sc=scrollY+innerHeight*0.4;
+  let cur=0;
+  slides.forEach((s,i)=>{if(sc>=s.offsetTop)cur=i});
+  dots.forEach((d,i)=>d.classList.toggle('on',i===cur));
+  const h=document.documentElement;
+  prog.style.width=(scrollY/(h.scrollHeight-h.clientHeight)*100)+'%';
+  const win=scrollY+innerHeight*0.85;
+  slides.forEach(s=>{
+    s.querySelectorAll('.rv:not(.on)').forEach(el=>{
+      const r=el.getBoundingClientRect();
+      if(r.top+scrollY<win)el.classList.add('on');
+    });
+  });
+}
+addEventListener('scroll',onScroll,{passive:true});
+addEventListener('resize',onScroll);
+onScroll();
+</script>
+</body>
+</html>
